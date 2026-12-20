@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process Assist</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <p class="eyebrow">PROCESS ASSIST</p>
+      <h1>Sign in</h1>
+      <input id="username" name="username" value="viewer" autocomplete="username" required>
+      <input id="password" name="password" type="password" value="viewer123" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p class="hint">Demo accounts: viewer / viewer123, operator / operator123, admin / admin123</p>
+      <p id="loginError" class="error"></p>
+    </form>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="rail">
+      <div class="logo">PA</div>
+      <button class="rail-button active" title="Dashboard">&#8962;</button>
+      <button class="rail-button" title="KPIs">&#8623;</button>
+      <button class="rail-button" title="Process">&#9638;</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1>My KPIs</h1><span id="roleBadge"></span></div>
+        <div class="site">CUSTOMER<br><strong>DANGOTE OIL REFINERY</strong></div>
+        <button id="logoutBtn" class="logout">Logout</button>
+      </header>
+
+      <section class="summary" id="summary"></section>
+      <section class="feed-card">
+        <div><span>Reconciled Feed Rate</span><strong id="feedValue">-</strong></div>
+        <div class="feed-chart"><i></i><i></i><i></i><i></i><i></i></div>
+        <b id="feedChange">0%</b>
+      </section>
+
+      <section class="workspace">
+        <div class="process-area">
+          <div class="tabs"><span class="tab active">Process overview</span><span class="tab">Investigations</span></div>
+          <div class="table-pane">
+            <div class="toolbar"><input id="kpiSearch" placeholder="Search KPIs"><span id="attentionCount" class="chip">Needs attention 0</span></div>
+            <h3>ACTIVITY AND SELECTIVITY</h3>
+            <div id="kpiTable" class="kpi-table"></div>
+          </div>
+        </div>
+
+        <aside class="chat-panel">
+          <header><strong>Process Workbench</strong><button id="clearChat" title="Clear chat">×</button></header>
+          <div id="chatMessages" class="chat-messages">
+            <p class="welcome">Welcome back <span id="chatUser">D</span></p>
+            <p class="prompt">How can I help you today?</p>
+          </div>
+          <div class="quick-actions">
+            <button data-message="Check unit health">Check unit health</button>
+            <button data-message="Review KPI trends">Review KPI trends</button>
+            <button data-message="Run a what-if case">Run a what-if case</button>
+          </div>
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" placeholder="Ask anything about your plant">
+            <button type="submit">➜</button>
+          </form>
+        </aside>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
